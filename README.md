@@ -1,6 +1,6 @@
 # Aether AI mortgage lead-response demo
 
-This repository contains the Aether AI borrower lead-capture demonstration. The page is explicitly labelled as a demo; visitors must use fictional test details only.
+This repository contains the Aether AI borrower lead-capture demonstration. The page is explicitly labelled as a demo; visitors must use fictional test details only. The public demo currently calculates its score in the browser and does not transmit or store the entered values.
 
 ## Vercel configuration
 
@@ -8,11 +8,12 @@ Set the AIRTABLE_WEBHOOK_URL environment variable in the linked Vercel project. 
 
 ## Demo behavior
 
-- Captures sample contact and loan-purpose details.
+- Captures sample contact and loan-purpose details in the browser.
 - Records the optional calls/texts consent checkbox as demo input only.
-- Posts the test submission to the server-side endpoint /api/submit-lead.
-- Shows a browser-generated demonstration priority score, reasons, and a reply preview even if demo storage is unavailable.
-- The reply shown is a preview only. The demo does not send a call or text message and must not be presented as a live borrower communication.
+- Calculates and displays a sample priority score, reasons, and a reply preview entirely in the browser.
+- Does not send or store form values and does not send calls or texts.
+- The reply shown is a preview only, not a message sent to a borrower.
+- The demo privacy notice is demo-privacy.html.
 - Scores use sample client-side rules and are not the production Aether AI scoring engine, credit scores, underwriting, loan approval, or financial advice.
 
 ## Before real borrower use
