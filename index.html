@@ -422,11 +422,9 @@
       document.getElementById('replyPreview').textContent = 'Hi ' + name.split(' ')[0] + ', thanks for reaching out about your ' + purpose.toLowerCase() + ' enquiry in ' + state + '. We have received your details and a mortgage professional can follow up to understand your goals and next steps. This is a sample reply preview only; it was not sent.';
       document.getElementById('resultStorage').textContent = stored ? 'Sample enquiry saved to the demo store. No calls or texts were sent.' : 'Score generated in this browser. Demo storage is not configured, so this sample was not saved. No calls or texts were sent.';
       document.getElementById('demoResult').style.display = 'block';
-      document.getElementById('demoResult').scrollIntoView({behavior:'smooth',block:'start'});        console.error(err);
-        showToast('error',err.message || 'Something went wrong. Please try again.');
-        btn.disabled = false; btn.classList.remove('loading');
-      }
+      document.getElementById('demoResult').scrollIntoView({behavior:'smooth',block:'start'});
     }
+
     function showToast(type, msg) {
       const toast = document.getElementById('toast');
       toast.className = 'toast ' + type;
