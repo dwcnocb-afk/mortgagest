@@ -11,9 +11,9 @@ Set the AIRTABLE_WEBHOOK_URL environment variable in the linked Vercel project. 
 - Captures sample contact and loan-purpose details.
 - Records the optional calls/texts consent checkbox as demo input only.
 - Posts the test submission to the server-side endpoint /api/submit-lead.
-- Shows a demonstration priority score, reasons, and a reply preview in the browser.
+- Shows a browser-generated demonstration priority score, reasons, and a reply preview even if demo storage is unavailable.
 - The reply shown is a preview only. The demo does not send a call or text message and must not be presented as a live borrower communication.
-- Scores are illustrative workflow-priority examples, not credit scores, underwriting, loan approval, or financial advice.
+- Scores use sample client-side rules and are not the production Aether AI scoring engine, credit scores, underwriting, loan approval, or financial advice.
 
 ## Before real borrower use
 
