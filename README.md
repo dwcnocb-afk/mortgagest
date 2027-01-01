@@ -1,0 +1,20 @@
+# Aether AI mortgage lead-response demo
+
+This repository contains the Aether AI borrower lead-capture demonstration. The page is explicitly labelled as a demo; visitors must use fictional test details only.
+
+## Vercel configuration
+
+Set the AIRTABLE_WEBHOOK_URL environment variable in the linked Vercel project. The value must be a newly generated Airtable webhook URL. The previous webhook URL was committed in the public source history and should be rotated or revoked before using this endpoint again.
+
+## Demo behavior
+
+- Captures sample contact and loan-purpose details.
+- Records the optional calls/texts consent checkbox as demo input only.
+- Posts the test submission to the server-side endpoint /api/submit-lead.
+- Shows a demonstration priority score, reasons, and a reply preview in the browser.
+- The reply shown is a preview only. The demo does not send a call or text message and must not be presented as a live borrower communication.
+- Scores are illustrative workflow-priority examples, not credit scores, underwriting, loan approval, or financial advice.
+
+## Before real borrower use
+
+Do not use this demo to collect real borrower information. Before production use, implement separate privacy and customer terms, validate Airtable field mappings, review applicable mortgage/financial privacy obligations, and have counsel review the calls/texts consent language and messaging registration. Confirm the actual reply-delivery integration before claiming that a reply was sent.
