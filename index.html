@@ -352,7 +352,7 @@
             <span class="btn-text">Run the lead response demo</span>
             <div class="spinner"></div>
           </button>
-          <p class="privacy">Demo only — use fictional test details. <a href="https://aether-waitlist-jet.vercel.app/privacy.html">Privacy Policy</a> · <a href="https://aether-waitlist-jet.vercel.app/terms.html">Terms</a></p>
+          <p class="privacy">Demo only — use fictional test details. <a href="demo-privacy.html">Privacy Policy</a> · <a href="https://aether-waitlist-jet.vercel.app/terms.html">Terms</a></p>
         </div>
       </form>
     </div>
@@ -391,19 +391,7 @@
       const consent = document.getElementById('smsConsent').checked;
       const btn = document.getElementById('submitBtn');
       btn.disabled = true; btn.classList.add('loading'); hideToast();
-      const payload = {
-        Name:name, Email:email, Phone:phone, LoanPurpose:purpose, PropertyState:state,
-        DownPaymentRange:deposit, IncomeType:income, Credit:credit, Timeline:timeline,
-        CallsTextsConsent:consent, SubmittedAt:new Date().toISOString(),
-        source:document.referrer || 'Aether AI demo'
-      };
-      let stored = false;
-      try {
-        const res = await fetch(SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        stored = res.ok;
-      } catch (storageError) {
-        stored = false;
-      }
+      const stored = false;
       let score = 35; const reasons = ['New enquiry captured for demo review.'];
       if (timeline === '0 to 3 months') { score += 30; reasons.push('Near-term purchase timeline (+30).'); }
       else if (timeline === '3 to 6 months') { score += 20; reasons.push('Mid-term purchase timeline (+20).'); }
@@ -420,7 +408,7 @@
       document.getElementById('resultScore').textContent = priority + ' lead · demo priority score ' + score + '/100';
       document.getElementById('resultReasons').textContent = 'Why: ' + reasons.join(' ');
       document.getElementById('replyPreview').textContent = 'Hi ' + name.split(' ')[0] + ', thanks for reaching out about your ' + purpose.toLowerCase() + ' enquiry in ' + state + '. We have received your details and a mortgage professional can follow up to understand your goals and next steps. This is a sample reply preview only; it was not sent.';
-      document.getElementById('resultStorage').textContent = stored ? 'Sample enquiry saved to the demo store. No calls or texts were sent.' : 'Score generated in this browser. Demo storage is not configured, so this sample was not saved. No calls or texts were sent.';
+      document.getElementById('resultStorage').textContent = stored ? 'Sample enquiry saved to the demo store. No calls or texts were sent.' : 'This sample was processed in your browser only. It was not sent or stored. No calls or texts were sent.';
       document.getElementById('demoResult').style.display = 'block';
       document.getElementById('demoResult').scrollIntoView({behavior:'smooth',block:'start'});
     }
