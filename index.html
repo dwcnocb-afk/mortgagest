@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Get Your Free Mortgage Assessment</title>
+  <title>Aether AI | Mortgage Lead Response Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -286,12 +286,12 @@
 
     <div class="eyebrow">
       <div class="eyebrow-line"></div>
-      <span class="eyebrow-text">Free Mortgage Assessment</span>
+      <span class="eyebrow-text">Aether AI · Live demo</span>
       <div class="eyebrow-line"></div>
     </div>
 
-    <h1>Let's find your<br><em>ideal mortgage.</em></h1>
-    <p class="subtitle">Answer a few quick questions and we'll be in touch within one business day with a personalised recommendation.</p>
+    <h1>See how a new mortgage lead gets <em>prioritized.</em></h1>
+    <p class="subtitle">Demo. Please use test details only. Submit a sample enquiry to see a lead-priority score, the reasons behind it, and a sample first reply. No real borrower contact is made by this demo.</p>
 
     <div id="toast" class="toast">
       <span class="toast-icon" id="toastIcon">✓</span>
@@ -299,7 +299,7 @@
     </div>
 
     <div class="card" id="formCard">
-      <div class="form-grid">
+      <form id="demoForm" class="form-grid" onsubmit="handleSubmit(event)">
 
         <!-- Personal -->
         <div class="section-divider"><span>Your Details</span></div>
@@ -320,57 +320,47 @@
         </div>
 
         <!-- Financial -->
-        <div class="section-divider"><span>Financial Snapshot</span></div>
-
-       <div class="field">
-          <label>Available Deposit</label>
-          <input type="text" id="deposit" placeholder="e.g. 25,000" />
-        </div>
-
+        <div class="section-divider"><span>Loan details</span></div>
         <div class="field">
-          <label>Income Type</label>
-          <div class="select-wrap">
-            <select id="income_type">
-              <option value="" disabled selected>Select type</option>
-              <option>Employed (PAYE)</option>
-              <option>Self-Employed</option>
-              <option>Contractor</option>
-              <option>Business Owner</option>
-              <option>Retired / Pension</option>
-              <option>Other</option>
-            </select>
-          </div>
+          <label>Loan purpose <span class="req">*</span></label>
+          <div class="select-wrap"><select id="loan_purpose" required><option value="" selected disabled>Select purpose</option><option>Purchase</option><option>Refinance</option><option>Cash-out refinance</option></select></div>
         </div>
-
         <div class="field">
-          <label>Credit Profile</label>
-          <div class="select-wrap">
-            <select id="credit">
-              <option value="" disabled selected>Select profile</option>
-              <option>Excellent – No issues</option>
-              <option>Good – Minor issues</option>
-              <option>Fair – Some defaults</option>
-              <option>Poor – Significant issues</option>
-              <option>Not sure</option>
-            </select>
-          </div>
+          <label>Property state <span class="req">*</span></label>
+          <input type="text" id="property_state" required maxlength="40" placeholder="e.g. Texas" />
         </div>
-
         <div class="field">
-            <label>Purchase Timeline</label>
-            <input type="number" id="timeline" placeholder="number of months" min="0" />
+          <label>Down payment</label>
+          <div class="select-wrap"><select id="deposit"><option value="" selected>Select range</option><option>Less than 3%</option><option>3% to 5%</option><option>5% to 10%</option><option>10% to 20%</option><option>20% or more</option><option>Not sure</option></select></div>
+        </div>
+        <div class="field">
+          <label>Employment</label>
+          <div class="select-wrap"><select id="income_type"><option value="" selected>Select type</option><option>W-2 employee</option><option>Self-employed</option><option>Contractor</option><option>Business owner</option><option>Retired / pension</option><option>Other</option></select></div>
+        </div>
+        <div class="field">
+          <label>Credit profile</label>
+          <div class="select-wrap"><select id="credit"><option value="" selected>Select profile</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option><option>Not sure</option></select></div>
+        </div>
+        <div class="field">
+          <label>Purchase timeline</label>
+          <div class="select-wrap"><select id="timeline"><option value="" selected>Select timeline</option><option>0 to 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>More than 12 months</option><option>Not sure</option></select></div>
         </div>
 
         <div class="submit-row">
-          <button type="submit" id="submitBtn" onclick="handleSubmit(event)">
-            <span class="btn-text">Request My Free Assessment</span>
+          <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:11px;font-weight:400;line-height:1.5"><input id="smsConsent" type="checkbox" style="width:auto;margin-top:2px;accent-color:var(--gold)"><span>I agree to receive calls and text messages about this enquiry at the number provided. Consent is not a condition of purchase. Message and data rates may apply. <strong>Demo only: no calls or texts will be sent.</strong></span></label>
+          <button type="submit" id="submitBtn" style="margin-top:18px">
+            <span class="btn-text">Run the lead response demo</span>
             <div class="spinner"></div>
           </button>
-          <p class="privacy">🔒 Your information is kept private and never sold. <a href="#">Privacy Policy</a></p>
+          <p class="privacy">Demo only — use fictional test details. <a href="https://aether-waitlist-jet.vercel.app/privacy.html">Privacy Policy</a> · <a href="https://aether-waitlist-jet.vercel.app/terms.html">Terms</a></p>
         </div>
-
-      </div>
+      </form>
     </div>
+    <section class="card" id="demoResult" style="display:none;margin-top:20px" aria-live="polite">
+      <div class="eyebrow-text">Demo result</div><h2 id="resultScore" style="margin:12px 0"></h2><p id="resultReasons" style="font-size:13px;line-height:1.6;color:var(--muted)"></p>
+      <div style="margin-top:20px;padding:16px;background:#f5f0e8;border:1px solid var(--border)"><strong>Sample first reply · preview only · not sent</strong><p id="replyPreview" style="margin-top:10px;font-size:14px;line-height:1.6"></p></div>
+      <p class="privacy" style="text-align:left">This is a demonstration priority score, not a credit score, underwriting result, loan approval, or financial recommendation. No borrower contact was made.</p>
+    </section>
 
   </div>
 
@@ -387,63 +377,54 @@
 
     async function handleSubmit(e) {
       e.preventDefault();
-
-      const name        = document.getElementById('name').value.trim();
-      const email       = document.getElementById('email').value.trim();
-      const phone       = document.getElementById('phone').value.trim();
-      const deposit     = document.getElementById('deposit').value;
-      const income_type = document.getElementById('income_type').value;
-      const credit      = document.getElementById('credit').value;
-      const timeline    = document.getElementById('timeline').value;
-
-      // Basic validation
-      if (!name || !email || !phone) {
-        showToast('error', 'Please fill in your name, email, and phone number.');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast('error', 'Please enter a valid email address.');
-        return;
-      }
-
+      const form = document.getElementById('demoForm');
+      if (!form.reportValidity()) return;
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const purpose = document.getElementById('loan_purpose').value;
+      const state = document.getElementById('property_state').value.trim();
+      const deposit = document.getElementById('deposit').value;
+      const income = document.getElementById('income_type').value;
+      const credit = document.getElementById('credit').value;
+      const timeline = document.getElementById('timeline').value;
+      const consent = document.getElementById('smsConsent').checked;
       const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.classList.add('loading');
-      hideToast();
-
+      btn.disabled = true; btn.classList.add('loading'); hideToast();
       const payload = {
-          Name:        name,
-          Email:       email,
-          Phone:       phone,
-          Deposit:     deposit ? Number(deposit.replace(/[^0-9.]/g, '')) || 0 : 0,
-          IncomeType:  income_type || '',
-          Credit:      credit      || '',
-          Timeline:    timeline    || '',
-          SubmittedAt: new Date().toISOString(),
-          source:      document.referrer || 'Direct'
+        Name:name, Email:email, Phone:phone, LoanPurpose:purpose, PropertyState:state,
+        DownPaymentRange:deposit, IncomeType:income, Credit:credit, Timeline:timeline,
+        CallsTextsConsent:consent, SubmittedAt:new Date().toISOString(),
+        source:document.referrer || 'Aether AI demo'
       };
-
       try {
-        const res = await fetch(SUBMIT_ENDPOINT, {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error(`Server responded ${res.status}`);
-
-        // Success — hide form, show confirmation
+        const res = await fetch(SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const result = await res.json().catch(()=>({}));
+        if (!res.ok) throw new Error(result.error || 'Server responded ' + res.status);
+        let score = 35; const reasons = ['New enquiry captured for demo review.'];
+        if (timeline === '0 to 3 months') { score += 30; reasons.push('Near-term purchase timeline (+30).'); }
+        else if (timeline === '3 to 6 months') { score += 20; reasons.push('Mid-term purchase timeline (+20).'); }
+        else if (timeline === '6 to 12 months') { score += 10; reasons.push('Later purchase timeline (+10).'); }
+        if (deposit === '20% or more') { score += 15; reasons.push('Down payment range is 20% or more (+15).'); }
+        else if (deposit === '10% to 20%') { score += 10; reasons.push('Down payment range is 10% to 20% (+10).'); }
+        else if (deposit === '5% to 10%') { score += 5; reasons.push('Down payment range is 5% to 10% (+5).'); }
+        if (income === 'W-2 employee') { score += 10; reasons.push('W-2 employment selected (+10).'); }
+        if (credit === 'Excellent') { score += 10; reasons.push('Excellent credit profile self-selected (+10).'); }
+        else if (credit === 'Good') { score += 5; reasons.push('Good credit profile self-selected (+5).'); }
+        score = Math.min(score,100);
+        const priority = score >= 75 ? 'HOT' : score >= 55 ? 'WARM' : 'COLD';
         document.getElementById('formCard').style.display = 'none';
-        showToast('success', '✅  Thank you, ' + name.split(' ')[0] + '! We\'ll be in touch within one business day.');
-
+        document.getElementById('resultScore').textContent = priority + ' lead · demo priority score ' + score + '/100';
+        document.getElementById('resultReasons').textContent = 'Why: ' + reasons.join(' ');
+        document.getElementById('replyPreview').textContent = 'Hi ' + name.split(' ')[0] + ', thanks for reaching out about your ' + purpose.toLowerCase() + ' enquiry in ' + state + '. We have received your details and a mortgage professional can follow up to understand your goals and next steps. This is a sample reply preview only; it was not sent.';
+        document.getElementById('demoResult').style.display = 'block';
+        document.getElementById('demoResult').scrollIntoView({behavior:'smooth',block:'start'});
       } catch (err) {
         console.error(err);
-        showToast('error', 'Something went wrong. Please try again or call us directly.');
-        btn.disabled = false;
-        btn.classList.remove('loading');
+        showToast('error',err.message || 'Something went wrong. Please try again.');
+        btn.disabled = false; btn.classList.remove('loading');
       }
     }
-
     function showToast(type, msg) {
       const toast = document.getElementById('toast');
       toast.className = 'toast ' + type;
